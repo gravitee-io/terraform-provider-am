@@ -8,6 +8,16 @@ on:
         required: false
         type: boolean
         default: true
+  push:
+    branches:
+      - main
+    paths:
+      - '.speakeasy/gen.lock'
+      - '.speakeasy/gen.yaml'
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 # Releases need permission to read and write the repository contents.
 # GitHub considers creating releases and uploading assets as writing content.
@@ -15,8 +25,41 @@ permissions:
   contents: write
 
 jobs:
-  goreleaser:
+  check:
     runs-on: ubuntu-latest
+    outputs:
+      should_release: ${{ steps.check-release.outputs.should_release }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Check if this is a release commit
+        id: check-release
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          COMMIT_MSG=$(git log -1 --pretty=%s)
+          VERSION=$(yq '.management.releaseVersion' .speakeasy/gen.lock)
+          # A squash merge adds the pull request number: "release: 0.2.0 (#17)".
+          if [[ "$COMMIT_MSG" =~ ^release:\ ([0-9]+\.[0-9]+\.[0-9]+)(\ \(#[0-9]+\))?$ ]]; then
+            MSG_VERSION="${BASH_REMATCH[1]}"
+            if [ "$MSG_VERSION" = "$VERSION" ]; then
+              echo "should_release=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "::warning::Release subject ($MSG_VERSION) does not match gen.lock ($VERSION); skipping release"
+              echo "should_release=false" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "should_release=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  goreleaser:
+    needs: check
+    if: needs.check.outputs.should_release == 'true'
+    runs-on: ubuntu-latest
+    env:
+      # A push to main always releases; a manual run follows its dry_run input.
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -35,7 +78,7 @@ jobs:
             exit 1
           fi
 
-          if [[ "${{ inputs.dry_run }}" != "true" && "${{ github.ref }}" != "refs/heads/main" ]]; then
+          if [[ "$DRY_RUN" != "true" && "${{ github.ref }}" != "refs/heads/main" ]]; then
             echo "::error::Releases run from main only, not ${{ github.ref_name }}"
             exit 1
           fi
@@ -43,13 +86,13 @@ jobs:
           git config --global user.email "teamam@graviteesource.com"
           git config --global user.name "Team AM"
 
-          if [[ "${{ inputs.dry_run }}" == "true" ]]; then
+          if [[ "$DRY_RUN" == "true" ]]; then
             echo "Dry run — skipping tag creation"
-            echo "RELEASE_VERSION=v$TAG (dry run)" >> $GITHUB_ENV
+            echo "RELEASE_VERSION=v$TAG (dry run)" >> "$GITHUB_ENV"
           else
-            git tag -a v$TAG -m "Release v$TAG"
-            git push origin v$TAG
-            echo "RELEASE_VERSION=v$TAG" >> $GITHUB_ENV
+            git tag -a "v$TAG" -m "Release v$TAG"
+            git push origin "v$TAG"
+            echo "RELEASE_VERSION=v$TAG" >> "$GITHUB_ENV"
           fi
 
       - name: Import GPG key
@@ -62,8 +105,23 @@ jobs:
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@286f3b13b1b49da4ac219696163fb8c1c93e1200 # v6.0.0
         with:
-          args: ${{ inputs.dry_run && 'release --snapshot --skip=publish --clean' || 'release --clean' }}
+          args: ${{ env.DRY_RUN == 'true' && 'release --snapshot --skip=publish --clean' || 'release --clean' }}
         env:
           # GitHub sets the GITHUB_TOKEN secret automatically.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GPG_FINGERPRINT: ${{ steps.import_gpg.outputs.fingerprint }}
+
+      - name: Announce the release on Slack
+        if: env.DRY_RUN != 'true'
+        env:
+          CIRCLECI_TOKEN: ${{ secrets.CIRCLECI_TOKEN }}
+        run: |
+          # The CircleCI pipeline (.circleci/config.yml) posts to the channel
+          # the APIM Terraform provider announces its releases in.
+          jq -n --arg branch "$GITHUB_REF_NAME" --arg version "$RELEASE_VERSION" \
+            '{branch: $branch, parameters: {trigger: "release_notification", release_version: $version}}' |
+            curl --fail-with-body -sS -X POST \
+              -H "Circle-Token: $CIRCLECI_TOKEN" \
+              -H "Content-Type: application/json" \
+              --data @- \
+              https://circleci.com/api/v2/project/github/gravitee-io/terraform-provider-am/pipeline

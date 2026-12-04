@@ -194,8 +194,14 @@ entries in `default.yaml`.
 
 ## Releasing
 
-Releases run from `.github/workflows/release.yaml`, triggered manually with
-a `dry_run` toggle (default `true`). The workflow reads the next version
+Releases run from `.github/workflows/release.yaml`: automatically when a
+`release: X.Y.Z` commit is merged to `main` (procedure in
+[CONTRIBUTING.md](CONTRIBUTING.md#releasing-maintainers)), or by hand with a
+`dry_run` toggle (default `true`). The workflow reads the next version
 from `.speakeasy/gen.lock` (`management.releaseVersion`), tags it, and runs
 GoReleaser. Real releases need the `terraform_gpg_secret_key` and
 `terraform_gpg_passphrase` repo secrets configured.
+
+A real release then triggers the CircleCI pipeline of `.circleci/config.yml`,
+which posts "AM Terraform provider - Version vX.Y.Z released!" to Slack. That
+needs the repository followed in CircleCI and a `CIRCLECI_TOKEN` repo secret.

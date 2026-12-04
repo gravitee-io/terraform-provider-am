@@ -40,7 +40,8 @@ jobs:
           fi
           COMMIT_MSG=$(git log -1 --pretty=%s)
           VERSION=$(yq '.management.releaseVersion' .speakeasy/gen.lock)
-          if [[ "$COMMIT_MSG" =~ ^release:\ ([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+          # A squash merge adds the pull request number: "release: 0.2.0 (#17)".
+          if [[ "$COMMIT_MSG" =~ ^release:\ ([0-9]+\.[0-9]+\.[0-9]+)(\ \(#[0-9]+\))?$ ]]; then
             MSG_VERSION="${BASH_REMATCH[1]}"
             if [ "$MSG_VERSION" = "$VERSION" ]; then
               echo "should_release=true" >> "$GITHUB_OUTPUT"

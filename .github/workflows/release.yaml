@@ -110,3 +110,18 @@ jobs:
           # GitHub sets the GITHUB_TOKEN secret automatically.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GPG_FINGERPRINT: ${{ steps.import_gpg.outputs.fingerprint }}
+
+      - name: Announce the release on Slack
+        if: env.DRY_RUN != 'true'
+        env:
+          CIRCLECI_TOKEN: ${{ secrets.CIRCLECI_TOKEN }}
+        run: |
+          # The CircleCI pipeline (.circleci/config.yml) posts to the channel
+          # the APIM Terraform provider announces its releases in.
+          jq -n --arg branch "$GITHUB_REF_NAME" --arg version "$RELEASE_VERSION" \
+            '{branch: $branch, parameters: {trigger: "release_notification", release_version: $version}}' |
+            curl --fail-with-body -sS -X POST \
+              -H "Circle-Token: $CIRCLECI_TOKEN" \
+              -H "Content-Type: application/json" \
+              --data @- \
+              https://circleci.com/api/v2/project/github/gravitee-io/terraform-provider-am/pipeline

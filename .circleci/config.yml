@@ -1,0 +1,48 @@
+version: 2.1
+
+# Only runs when the Release workflow (.github/workflows/release.yaml) triggers
+# it through the CircleCI API: pushes start no workflow.
+
+orbs:
+  keeper: gravitee-io/keeper@0.7.1
+  slack: circleci/slack@6.1.1
+
+parameters:
+  trigger:
+    type: enum
+    default: none
+    enum:
+      - release_notification
+      - none
+  release_version:
+    type: string
+    default: ""
+
+jobs:
+  notify-release:
+    docker:
+      - image: cimg/base:stable
+    resource_class: small
+    steps:
+      - keeper/env-export:
+          secret-url: keeper://ZOz4db245GNaETVwmPBk8w/field/password
+          var-name: SLACK_ACCESS_TOKEN
+      # Same channel as the APIM Terraform provider's release messages.
+      - slack/notify:
+          channel: C02NGT20S4W
+          event: always
+          custom: |
+            {
+              "text": ":terraform: AM Terraform provider - Version << pipeline.parameters.release_version >> released! :ramen:"
+            }
+
+workflows:
+  release-notification:
+    when:
+      equal:
+        - << pipeline.parameters.trigger >>
+        - release_notification
+    jobs:
+      - notify-release:
+          name: Send release notification
+          context: cicd-orchestrator

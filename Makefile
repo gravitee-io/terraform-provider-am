@@ -11,11 +11,17 @@
 #   AM_MOCK              - "true" runs them against an in-process AM mock server instead (set by mock-tests)
 
 AM_OAS_BRANCH ?= master
+# Read through the GitHub API with the gh token: gravitee-access-management is private.
+AM_OAS_DOWNLOAD = gh api -H "Accept: application/vnd.github.raw" "repos/gravitee-io/gravitee-access-management/contents/docs/automation/openapi.yaml?ref=$(AM_OAS_BRANCH)"
 
 .PHONY: sync-oas
-# Read through the GitHub API with the gh token: gravitee-access-management is private.
 sync-oas: ## Download the AM Automation OAS from upstream into automation-api-oas.yaml (needs a gh login)
-	gh api -H "Accept: application/vnd.github.raw" "repos/gravitee-io/gravitee-access-management/contents/docs/automation/openapi.yaml?ref=$(AM_OAS_BRANCH)" > automation-api-oas.yaml
+	$(AM_OAS_DOWNLOAD) > automation-api-oas.yaml
+
+.PHONY: check-oas
+check-oas: ## Fail when automation-api-oas.yaml differs from upstream at AM_OAS_BRANCH (needs a gh login; CircleCI runs it daily)
+	@upstream=$$(mktemp) && $(AM_OAS_DOWNLOAD) > $$upstream && \
+	  { diff -u automation-api-oas.yaml $$upstream || { echo "automation-api-oas.yaml differs from AM $(AM_OAS_BRANCH). Run 'make sync-oas', regenerate and commit."; exit 1; }; }
 
 .PHONY: speakeasy
 speakeasy: ## Generate the provider from automation-api-oas.yaml

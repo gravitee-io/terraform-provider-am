@@ -1,11 +1,16 @@
 version: 2.1
 
-# Only runs when the Release workflow (.github/workflows/release.yaml) triggers
-# it through the CircleCI API: pushes start no workflow.
+# Pushes start no workflow. Two triggers run one:
+# - release_notification: the Release workflow (.github/workflows/release.yaml),
+#   through the CircleCI API.
+# - check_oas: a CircleCI scheduled trigger (project settings, daily, branch main).
+#   The AM OAS is read through the GitHub API with a token that lives in Keeper,
+#   which only CircleCI can reach: gravitee-access-management is private.
 
 orbs:
   keeper: gravitee-io/keeper@0.7.1
   slack: circleci/slack@6.1.1
+  gh: circleci/github-cli@2.7.2
 
 parameters:
   trigger:
@@ -13,6 +18,7 @@ parameters:
     default: none
     enum:
       - release_notification
+      - check_oas
       - none
   release_version:
     type: string
@@ -36,6 +42,50 @@ jobs:
               "text": ":terraform: AM Terraform provider - Version << pipeline.parameters.release_version >> released! :ramen:"
             }
 
+  check-oas:
+    docker:
+      - image: cimg/base:stable
+    resource_class: small
+    steps:
+      - checkout
+      # Exported first: steps after a failed one are skipped, the Slack notification is not.
+      - keeper/env-export:
+          secret-url: keeper://ZOz4db245GNaETVwmPBk8w/field/password
+          var-name: SLACK_ACCESS_TOKEN
+      - keeper/env-export:
+          secret-url: keeper://TIlcGPFq4rN5GvgnZb9hng/field/password
+          var-name: GITHUB_TOKEN
+      - gh/setup
+      - run:
+          name: Compare the committed OAS with AM master
+          command: make check-oas
+      # Same channel as the Automation SDK's daily OAS check.
+      - slack/notify:
+          channel: C0CD7HY4PUJ
+          event: fail
+          custom: |
+            {
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": ":red_circle: *AM Terraform provider*: Repository OAS differs from upstream\n*Branch*: ${CIRCLE_BRANCH}"
+                  }
+                },
+                {
+                  "type": "actions",
+                  "elements": [
+                    {
+                      "type": "button",
+                      "text": { "type": "plain_text", "text": "CircleCI job" },
+                      "url": "${CIRCLE_BUILD_URL}"
+                    }
+                  ]
+                }
+              ]
+            }
+
 workflows:
   release-notification:
     when:
@@ -45,4 +95,14 @@ workflows:
     jobs:
       - notify-release:
           name: Send release notification
+          context: cicd-orchestrator
+
+  check-oas:
+    when:
+      equal:
+        - << pipeline.parameters.trigger >>
+        - check_oas
+    jobs:
+      - check-oas:
+          name: Check OAS matches upstream
           context: cicd-orchestrator

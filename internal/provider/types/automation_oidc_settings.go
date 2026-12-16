@@ -8,6 +8,7 @@ import (
 )
 
 type AutomationOidcSettings struct {
+	AllowAllToolScopes         types.Bool                            `tfsdk:"allow_all_tool_scopes"`
 	CibaSettings               *AutomationCIBASettings               `tfsdk:"ciba_settings"`
 	ClientRegistrationSettings *AutomationClientRegistrationSettings `tfsdk:"client_registration_settings"`
 	PostLogoutRedirectUris     []types.String                        `tfsdk:"post_logout_redirect_uris"`

@@ -213,6 +213,16 @@ func (r *ApplicationDataSourceModel) RefreshFromSharedAutomationApplication(ctx 
 				r.Settings.Oauth = &tfTypes.AutomationApplicationOAuthSettings{}
 				r.Settings.Oauth.AccessTokenValiditySeconds = types.Int32PointerValue(typeconvert.IntPointerToInt32Pointer(resp.Settings.Oauth.AccessTokenValiditySeconds))
 				r.Settings.Oauth.ApplicationType = types.StringPointerValue(resp.Settings.Oauth.ApplicationType)
+				r.Settings.Oauth.AuthorizationDetailTypes = []tfTypes.AutomationAuthorizationDetailType{}
+
+				for _, authorizationDetailTypesItem := range resp.Settings.Oauth.AuthorizationDetailTypes {
+					var authorizationDetailTypes tfTypes.AutomationAuthorizationDetailType
+
+					authorizationDetailTypes.ExpiresIn = types.Int32PointerValue(typeconvert.IntPointerToInt32Pointer(authorizationDetailTypesItem.ExpiresIn))
+					authorizationDetailTypes.Type = types.StringValue(authorizationDetailTypesItem.Type)
+
+					r.Settings.Oauth.AuthorizationDetailTypes = append(r.Settings.Oauth.AuthorizationDetailTypes, authorizationDetailTypes)
+				}
 				r.Settings.Oauth.AuthorizationEncryptedResponseAlg = types.StringPointerValue(resp.Settings.Oauth.AuthorizationEncryptedResponseAlg)
 				r.Settings.Oauth.AuthorizationEncryptedResponseEnc = types.StringPointerValue(resp.Settings.Oauth.AuthorizationEncryptedResponseEnc)
 				r.Settings.Oauth.AuthorizationSignedResponseAlg = types.StringPointerValue(resp.Settings.Oauth.AuthorizationSignedResponseAlg)

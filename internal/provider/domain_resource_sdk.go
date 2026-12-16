@@ -127,6 +127,7 @@ func (r *DomainResourceModel) RefreshFromSharedAutomationDomain(ctx context.Cont
 			r.Oidc = nil
 		} else {
 			r.Oidc = &tfTypes.AutomationOidcSettings{}
+			r.Oidc.AllowAllToolScopes = types.BoolPointerValue(resp.Oidc.AllowAllToolScopes)
 			if resp.Oidc.CibaSettings == nil {
 				r.Oidc.CibaSettings = nil
 			} else {
@@ -156,6 +157,7 @@ func (r *DomainResourceModel) RefreshFromSharedAutomationDomain(ctx context.Cont
 				}
 				r.Oidc.ClientRegistrationSettings.DynamicClientRegistrationEnabled = types.BoolPointerValue(resp.Oidc.ClientRegistrationSettings.DynamicClientRegistrationEnabled)
 				r.Oidc.ClientRegistrationSettings.OpenDynamicClientRegistrationEnabled = types.BoolPointerValue(resp.Oidc.ClientRegistrationSettings.OpenDynamicClientRegistrationEnabled)
+				r.Oidc.ClientRegistrationSettings.RestrictEphemeralPortsToIPLiterals = types.BoolPointerValue(resp.Oidc.ClientRegistrationSettings.RestrictEphemeralPortsToIPLiterals)
 			}
 			r.Oidc.PostLogoutRedirectUris = make([]types.String, 0, len(resp.Oidc.PostLogoutRedirectUris))
 			for _, v := range resp.Oidc.PostLogoutRedirectUris {
@@ -960,6 +962,12 @@ func (r *DomainResourceModel) ToSharedAutomationDomainInput(ctx context.Context)
 
 	var oidc *shared.AutomationOidcSettings
 	if r.Oidc != nil {
+		allowAllToolScopes := new(bool)
+		if !r.Oidc.AllowAllToolScopes.IsUnknown() && !r.Oidc.AllowAllToolScopes.IsNull() {
+			*allowAllToolScopes = r.Oidc.AllowAllToolScopes.ValueBool()
+		} else {
+			allowAllToolScopes = nil
+		}
 		var cibaSettings *shared.AutomationCIBASettings
 		if r.Oidc.CibaSettings != nil {
 			authReqExpiry := new(int)
@@ -1051,6 +1059,12 @@ func (r *DomainResourceModel) ToSharedAutomationDomainInput(ctx context.Context)
 			} else {
 				openDynamicClientRegistrationEnabled = nil
 			}
+			restrictEphemeralPortsToIPLiterals := new(bool)
+			if !r.Oidc.ClientRegistrationSettings.RestrictEphemeralPortsToIPLiterals.IsUnknown() && !r.Oidc.ClientRegistrationSettings.RestrictEphemeralPortsToIPLiterals.IsNull() {
+				*restrictEphemeralPortsToIPLiterals = r.Oidc.ClientRegistrationSettings.RestrictEphemeralPortsToIPLiterals.ValueBool()
+			} else {
+				restrictEphemeralPortsToIPLiterals = nil
+			}
 			clientRegistrationSettings = &shared.AutomationClientRegistrationSettings{
 				AllowHTTPSchemeRedirectURI:               allowHTTPSchemeRedirectURI,
 				AllowLocalhostRedirectURI:                allowLocalhostRedirectURI,
@@ -1062,6 +1076,7 @@ func (r *DomainResourceModel) ToSharedAutomationDomainInput(ctx context.Context)
 				DefaultScopes:                            defaultScopes,
 				DynamicClientRegistrationEnabled:         dynamicClientRegistrationEnabled,
 				OpenDynamicClientRegistrationEnabled:     openDynamicClientRegistrationEnabled,
+				RestrictEphemeralPortsToIPLiterals:       restrictEphemeralPortsToIPLiterals,
 			}
 		}
 		postLogoutRedirectUris := make([]string, 0, len(r.Oidc.PostLogoutRedirectUris))
@@ -1171,6 +1186,7 @@ func (r *DomainResourceModel) ToSharedAutomationDomainInput(ctx context.Context)
 			}
 		}
 		oidc = &shared.AutomationOidcSettings{
+			AllowAllToolScopes:         allowAllToolScopes,
 			CibaSettings:               cibaSettings,
 			ClientRegistrationSettings: clientRegistrationSettings,
 			PostLogoutRedirectUris:     postLogoutRedirectUris,

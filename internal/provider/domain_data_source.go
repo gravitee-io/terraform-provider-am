@@ -389,6 +389,10 @@ func (r *DomainDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 			"oidc": schema.SingleNestedAttribute{
 				Computed: true,
 				Attributes: map[string]schema.Attribute{
+					"allow_all_tool_scopes": schema.BoolAttribute{
+						Computed:    true,
+						Description: `When true, the gateway grants the MCP tool scopes and the authorization detail types listed on the tools of a protected resource named in the request without checking the application settings. Recommended value is false.`,
+					},
 					"ciba_settings": schema.SingleNestedAttribute{
 						Computed: true,
 						Attributes: map[string]schema.Attribute{
@@ -455,6 +459,10 @@ func (r *DomainDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 							"open_dynamic_client_registration_enabled": schema.BoolAttribute{
 								Computed:    true,
 								Description: `Whether open (unauthenticated) Dynamic Client Registration is enabled for the domain.`,
+							},
+							"restrict_ephemeral_ports_to_ip_literals": schema.BoolAttribute{
+								Computed:    true,
+								Description: `Whether a loopback redirect URI accepts any port only for loopback IP literals (127.0.0.1, [::1]); localhost then requires the registered port.`,
 							},
 						},
 						Description: `OpenID Connect Dynamic Client Registration configuration for the domain.`,

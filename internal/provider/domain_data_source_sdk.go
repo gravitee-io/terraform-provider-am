@@ -127,6 +127,7 @@ func (r *DomainDataSourceModel) RefreshFromSharedAutomationDomain(ctx context.Co
 			r.Oidc = nil
 		} else {
 			r.Oidc = &tfTypes.AutomationOidcSettings{}
+			r.Oidc.AllowAllToolScopes = types.BoolPointerValue(resp.Oidc.AllowAllToolScopes)
 			if resp.Oidc.CibaSettings == nil {
 				r.Oidc.CibaSettings = nil
 			} else {
@@ -156,6 +157,7 @@ func (r *DomainDataSourceModel) RefreshFromSharedAutomationDomain(ctx context.Co
 				}
 				r.Oidc.ClientRegistrationSettings.DynamicClientRegistrationEnabled = types.BoolPointerValue(resp.Oidc.ClientRegistrationSettings.DynamicClientRegistrationEnabled)
 				r.Oidc.ClientRegistrationSettings.OpenDynamicClientRegistrationEnabled = types.BoolPointerValue(resp.Oidc.ClientRegistrationSettings.OpenDynamicClientRegistrationEnabled)
+				r.Oidc.ClientRegistrationSettings.RestrictEphemeralPortsToIPLiterals = types.BoolPointerValue(resp.Oidc.ClientRegistrationSettings.RestrictEphemeralPortsToIPLiterals)
 			}
 			r.Oidc.PostLogoutRedirectUris = make([]types.String, 0, len(resp.Oidc.PostLogoutRedirectUris))
 			for _, v := range resp.Oidc.PostLogoutRedirectUris {

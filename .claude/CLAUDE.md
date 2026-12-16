@@ -53,8 +53,8 @@ version lives in `.speakeasy/workflow.yaml` (`speakeasyVersion`).
 
 ### Code generation flow
 
-1. OAS lives at `automation-api-oas.yaml` (currently a hand-copied
-   snapshot; no upstream sync yet)
+1. OAS lives at `automation-api-oas.yaml`, copied from AM master by
+   `make sync-oas`; `make check-oas` (run daily in CircleCI) fails when it drifts
 2. Overlays under `.speakeasy/overlays/` patch the OAS — applied in the order
    declared in `.speakeasy/workflow.yaml`
 3. Speakeasy emits the SDK (`internal/sdk/`), provider (`internal/provider/`),

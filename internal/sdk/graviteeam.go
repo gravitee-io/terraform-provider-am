@@ -3,7 +3,7 @@
 
 package sdk
 
-// Generated from OpenAPI doc version 4.14.0 and generator version 2.956.1
+// Generated from OpenAPI doc version 4.15.0 and generator version 2.956.1
 
 import (
 	"context"
@@ -166,10 +166,10 @@ func New(opts ...SDKOption) *GraviteeAm {
 	sdk := &GraviteeAm{
 		SDKVersion: "0.1.0",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/terraform 0.1.0 2.956.1 4.14.0 github.com/gravitee-io/terraform-provider-am/internal/sdk",
+			UserAgent:         "speakeasy-sdk/terraform 0.1.0 2.956.1 4.15.0 github.com/gravitee-io/terraform-provider-am/internal/sdk",
 			SDKVersion:        "0.1.0",
 			GenVersion:        "2.956.1",
-			OpenAPIDocVersion: "4.14.0",
+			OpenAPIDocVersion: "4.15.0",
 			Globals:           globals.Globals{},
 			ServerList:        ServerList,
 		},

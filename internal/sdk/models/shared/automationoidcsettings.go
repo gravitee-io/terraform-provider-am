@@ -5,6 +5,8 @@ package shared
 
 // AutomationOidcSettings - OpenID Connect settings for the domain. CIMD (client identity metadata document) settings are not exposed by the Automation API and are reset on update.
 type AutomationOidcSettings struct {
+	// When true, the gateway grants the MCP tool scopes and the authorization detail types listed on the tools of a protected resource named in the request without checking the application settings. Recommended value is false.
+	AllowAllToolScopes *bool `json:"allowAllToolScopes,omitempty"`
 	// Client-Initiated Backchannel Authentication (CIBA) settings for the domain. CIBA lets a relying party initiate end-user authentication from a separate consumption device, without redirecting the user through the browser. Authentication device notifiers are not managed by the Automation API and are not exposed here.
 	CibaSettings *AutomationCIBASettings `json:"cibaSettings,omitempty"`
 	// OpenID Connect Dynamic Client Registration configuration for the domain.
@@ -19,6 +21,13 @@ type AutomationOidcSettings struct {
 	SecurityProfileSettings *SecurityProfileSettings `json:"securityProfileSettings,omitempty"`
 	// Workload identity (SPIFFE) settings for the domain.
 	WorkloadIdentitySettings *SpiffeDomainSettings `json:"workloadIdentitySettings,omitempty"`
+}
+
+func (a *AutomationOidcSettings) GetAllowAllToolScopes() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.AllowAllToolScopes
 }
 
 func (a *AutomationOidcSettings) GetCibaSettings() *AutomationCIBASettings {

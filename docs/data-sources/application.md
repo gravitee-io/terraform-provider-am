@@ -269,6 +269,7 @@ Read-Only:
 
 - `access_token_validity_seconds` (Number) Access token validity, in seconds. Computed (7200) when omitted.
 - `application_type` (String) OIDC application type, computed from the application type: native for native applications, web for web, browser and service applications. Read-only.
+- `authorization_detail_types` (Attributes List) Authorization detail types the application can request. Each type must exist in the domain and appear once, otherwise the request is rejected with 400. (see [below for nested schema](#nestedatt--settings--oauth--authorization_detail_types))
 - `authorization_encrypted_response_alg` (String) JWE alg algorithm encrypting the authorization responses (JARM).
 - `authorization_encrypted_response_enc` (String) JWE enc algorithm encrypting the authorization responses (JARM).
 - `authorization_signed_response_alg` (String) JWS algorithm signing the authorization responses (JARM).
@@ -326,6 +327,15 @@ Read-Only:
 - `userinfo_encrypted_response_alg` (String) JWE alg algorithm encrypting the UserInfo responses.
 - `userinfo_encrypted_response_enc` (String) JWE enc algorithm encrypting the UserInfo responses.
 - `userinfo_signed_response_alg` (String) JWS algorithm signing the UserInfo responses.
+
+<a id="nestedatt--settings--oauth--authorization_detail_types"></a>
+### Nested Schema for `settings.oauth.authorization_detail_types`
+
+Read-Only:
+
+- `expires_in` (Number) Duration, in seconds, of the user consent to this type. When absent, the type's own expiresIn applies, then the gateway default.
+- `type` (String) Type of an authorization detail type of the domain, matched exactly, case included. The type must exist, otherwise the request is rejected with 400.
+
 
 <a id="nestedatt--settings--oauth--cross_app_access_settings"></a>
 ### Nested Schema for `settings.oauth.cross_app_access_settings`

@@ -10,7 +10,7 @@
 #   AM_TEST_DATA_PLANE_ID - existing data plane the test domains live on (defaults to "default")
 #   AM_MOCK              - "true" runs them against an in-process AM mock server instead (set by mock-tests)
 
-AM_OAS_BRANCH ?= 4.13.x
+AM_OAS_BRANCH ?= master
 
 .PHONY: sync-oas
 # Read through the GitHub API with the gh token: gravitee-access-management is private.

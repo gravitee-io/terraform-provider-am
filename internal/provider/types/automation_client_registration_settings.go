@@ -18,4 +18,5 @@ type AutomationClientRegistrationSettings struct {
 	DefaultScopes                            []types.String `tfsdk:"default_scopes"`
 	DynamicClientRegistrationEnabled         types.Bool     `tfsdk:"dynamic_client_registration_enabled"`
 	OpenDynamicClientRegistrationEnabled     types.Bool     `tfsdk:"open_dynamic_client_registration_enabled"`
+	RestrictEphemeralPortsToIPLiterals       types.Bool     `tfsdk:"restrict_ephemeral_ports_to_ip_literals"`
 }

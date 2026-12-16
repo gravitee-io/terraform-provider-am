@@ -7,6 +7,8 @@ package shared
 type AutomationApplicationOAuthSettingsInput struct {
 	// Access token validity, in seconds. Computed (7200) when omitted.
 	AccessTokenValiditySeconds *int `json:"accessTokenValiditySeconds,omitempty"`
+	// Authorization detail types the application can request. Each type must exist in the domain and appear once, otherwise the request is rejected with 400.
+	AuthorizationDetailTypes []AutomationAuthorizationDetailType `json:"authorizationDetailTypes,omitempty"`
 	// JWE alg algorithm encrypting the authorization responses (JARM).
 	AuthorizationEncryptedResponseAlg *string `json:"authorizationEncryptedResponseAlg,omitempty"`
 	// JWE enc algorithm encrypting the authorization responses (JARM).
@@ -124,6 +126,13 @@ func (a *AutomationApplicationOAuthSettingsInput) GetAccessTokenValiditySeconds(
 		return nil
 	}
 	return a.AccessTokenValiditySeconds
+}
+
+func (a *AutomationApplicationOAuthSettingsInput) GetAuthorizationDetailTypes() []AutomationAuthorizationDetailType {
+	if a == nil {
+		return nil
+	}
+	return a.AuthorizationDetailTypes
 }
 
 func (a *AutomationApplicationOAuthSettingsInput) GetAuthorizationEncryptedResponseAlg() *string {

@@ -16,6 +16,7 @@ import (
 	speakeasy_objectvalidators "github.com/gravitee-io/terraform-provider-am/internal/validators/objectvalidators"
 	speakeasy_stringvalidators "github.com/gravitee-io/terraform-provider-am/internal/validators/stringvalidators"
 	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
+	"github.com/hashicorp/terraform-plugin-framework-validators/int32validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/mapvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
@@ -691,6 +692,34 @@ func (r *ApplicationResource) Schema(ctx context.Context, req resource.SchemaReq
 							"application_type": schema.StringAttribute{
 								Computed:    true,
 								Description: `OIDC application type, computed from the application type: native for native applications, web for web, browser and service applications. Read-only.`,
+							},
+							"authorization_detail_types": schema.ListNestedAttribute{
+								Computed: true,
+								Optional: true,
+								NestedObject: schema.NestedAttributeObject{
+									Validators: []validator.Object{
+										speakeasy_objectvalidators.NotNull(),
+									},
+									Attributes: map[string]schema.Attribute{
+										"expires_in": schema.Int32Attribute{
+											Computed:    true,
+											Optional:    true,
+											Description: `Duration, in seconds, of the user consent to this type. When absent, the type's own expiresIn applies, then the gateway default.`,
+											Validators: []validator.Int32{
+												int32validator.AtLeast(1),
+											},
+										},
+										"type": schema.StringAttribute{
+											Computed:    true,
+											Optional:    true,
+											Description: `Type of an authorization detail type of the domain, matched exactly, case included. The type must exist, otherwise the request is rejected with 400. Not Null`,
+											Validators: []validator.String{
+												speakeasy_stringvalidators.NotNull(),
+											},
+										},
+									},
+								},
+								Description: `Authorization detail types the application can request. Each type must exist in the domain and appear once, otherwise the request is rejected with 400.`,
 							},
 							"authorization_encrypted_response_alg": schema.StringAttribute{
 								Computed:    true,

@@ -1,16 +1,16 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 35efff0a34852f8397b8c21446834f3d
-  docVersion: 4.14.0
+  docChecksum: 2e126ede5b8d8fc5d40f49536a19d7b6
+  docVersion: 4.15.0
   speakeasyVersion: 1.806.0
   generationVersion: 2.956.1
   releaseVersion: 0.1.0
   configChecksum: 0bfea74c55cd33ea490970736b5124dc
 persistentEdits:
-  generation_id: 6f4fb158-5d2b-4106-bde4-6e20f1503bc9
-  pristine_commit_hash: 9fcacc24a417767d7ce8f456e929338618e863a9
-  pristine_tree_hash: 89c2d38ef34f1bfeded74e6314d3ee0bba476797
+  generation_id: bc5b708e-03e4-472a-8598-7599e27e567a
+  pristine_commit_hash: a106464778d4b57d7ca87a8b3fd1a9826351e4da
+  pristine_tree_hash: e3f336d82c11c96d013a7986eded04fc5bc5f728
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -181,20 +181,20 @@ trackedFiles:
     pristine_git_object: cd0dbf813362d30f2c7b2f489f99a65ea2d528e0
   internal/provider/application_data_source.go:
     id: bc1a3e0c6e41
-    last_write_checksum: sha1:76df67b07d0fce8abd6ffac1c5a8505b7c4feaa1
-    pristine_git_object: e08686ff7f93e5ac51c6e45a3ff5ed370c47316d
+    last_write_checksum: sha1:e51286ff20ba424f569a97685165bfc18c31e542
+    pristine_git_object: dab45a70c800c69de6e951973396f2bb9892e3a3
   internal/provider/application_data_source_sdk.go:
     id: c8d852b89fb1
-    last_write_checksum: sha1:8cfa11233cc30d14f6b290705ed71cab84508b23
-    pristine_git_object: fd7ad5b054b96f8e296f9d7f4a7d1e25923863bc
+    last_write_checksum: sha1:a2e0cc578fc6d12a327d7745ccb5c9af80913287
+    pristine_git_object: 8824069704272d9f8cd2b7b859c60d98646030ec
   internal/provider/application_resource.go:
     id: 7f6eb7925aae
-    last_write_checksum: sha1:7db62c7684ee19a1b9a0f6e54ddb17aafdde7055
-    pristine_git_object: c3c8077418a1ae67f6bf16104c8d079b4f423e51
+    last_write_checksum: sha1:90a524cdd2db1358b5d98f8321040124ae7daee2
+    pristine_git_object: fcc228308583bd45b436a3d72a572273788c71be
   internal/provider/application_resource_sdk.go:
     id: e222f1f0cfa7
-    last_write_checksum: sha1:e29add61fc708d86e79c61762485063f35175c28
-    pristine_git_object: cc2ea1bc680b5d20f771c3d1390472207e190698
+    last_write_checksum: sha1:853a083b46f2a339f65f64bb0661a06b527ce1a0
+    pristine_git_object: 1606f0609cd6a1e74f07e843440d6dc9cfd4d339
   internal/provider/certificate_data_source.go:
     id: 3cc801066939
     last_write_checksum: sha1:8d154a7df506b614fa26ff6851cfedf8a36331e7
@@ -237,20 +237,20 @@ trackedFiles:
     pristine_git_object: 801b940e2ed27816efb02db0317f08ed6da491d5
   internal/provider/domain_data_source.go:
     id: bb66d8949357
-    last_write_checksum: sha1:954130ac8d5daaf4c94b1209e41b935a8ab02b95
-    pristine_git_object: b1fb097f77066a6a766638ce46cf02a8e7cc0d2f
+    last_write_checksum: sha1:443b546ff8dbeed6e57b9cecf20a6a090911487d
+    pristine_git_object: f6813031337aa84a835515733efd8f5d534c7fdb
   internal/provider/domain_data_source_sdk.go:
     id: be578134c22d
-    last_write_checksum: sha1:91db5a5d2fc92e47408710ec19e35b968fa9d7d2
-    pristine_git_object: 8cfd236edf48ed60078bf5b2f7cb365c3e073e63
+    last_write_checksum: sha1:6fd1520467bb9a270c5f55f36a9e06ea9d74ab6a
+    pristine_git_object: 80f0de28140541df5bad5f3a18c1913299d2c512
   internal/provider/domain_resource.go:
     id: 5a818b70c107
-    last_write_checksum: sha1:0ca56d69f3123c3e44b4eca23f585128719f1cb6
-    pristine_git_object: 4918a8938b2ae9cb98537db2b1f1060bd0f9341a
+    last_write_checksum: sha1:c1927f18a69fb1202c60d364548cb89653fa2aea
+    pristine_git_object: 1d27827a8c125ec894a254c3f449f276930a4e48
   internal/provider/domain_resource_sdk.go:
     id: 4942f28340ad
-    last_write_checksum: sha1:6fb79e897dbb2bdf11ac4be32dfd6531eda6b55d
-    pristine_git_object: 726b1ddb809abb5ff7c6fc6535bb861839d4f6b4
+    last_write_checksum: sha1:9df783daab4a461a1a7e1796cc53ea6ec65c386b
+    pristine_git_object: d09f8517bf078b2f90d053f5f70cccdc3746f2f4
   internal/provider/identityprovider_data_source.go:
     id: 1e5482aa31e2
     last_write_checksum: sha1:11d24130324c02580f1dfcc363f66618cd95551a
@@ -381,8 +381,8 @@ trackedFiles:
     pristine_git_object: ca19e44565b64e3314150bf983fcc2df5ed11a48
   internal/provider/types/automation_application_o_auth_settings.go:
     id: e2434eb6edb8
-    last_write_checksum: sha1:6be7a92a8d5273afa2f10c909e5901cf1ac06806
-    pristine_git_object: 948bf3fb6b59602d9263261e8c6d5c92d88cb567
+    last_write_checksum: sha1:30b5aafb47ddf6147d196b48c920886e0607f680
+    pristine_git_object: a35aab17d5a986644522df798bb3d84f0e95748d
   internal/provider/types/automation_application_saml_settings.go:
     id: eb0695abc3a1
     last_write_checksum: sha1:2c228384b347520fb80fd360c52c960ef20e4a76
@@ -395,6 +395,10 @@ trackedFiles:
     id: 8e67a87570f1
     last_write_checksum: sha1:8827497a0fea2e4008dd9f811210fdbc90bb8c79
     pristine_git_object: 744489f589d1f35498a08ea535b794ca32a0ef1e
+  internal/provider/types/automation_authorization_detail_type.go:
+    id: fd35ccbcb50c
+    last_write_checksum: sha1:22d39e28cd7ee370674b19c1e31fcea15f41de5d
+    pristine_git_object: 4f1556b068e1bb4fef48c2dba76255b8267c9f6e
   internal/provider/types/automation_certificate_settings.go:
     id: 330898f8d300
     last_write_checksum: sha1:576a85632f50dddc77bbb34cc909f8ab423f2be0
@@ -409,8 +413,8 @@ trackedFiles:
     pristine_git_object: 4f8dd10b614bcb4c3f72980d26ceb61800e1eddb
   internal/provider/types/automation_client_registration_settings.go:
     id: 7a6836caefaf
-    last_write_checksum: sha1:a6a4d349a659c49c8bde073123537c969925a739
-    pristine_git_object: 135960416cc3b02cd56f9fa45fc57898fd38a359
+    last_write_checksum: sha1:aef750323278f2cba7a6dc8b9f9f3f386aa390b3
+    pristine_git_object: cd4636011d5a9a8c431c0afc0f4ccdbf9f782d8b
   internal/provider/types/automation_cookie_settings.go:
     id: b97a5534f759
     last_write_checksum: sha1:467a12759ac7ef7d6ccbbb5a0fddd029dac6cc72
@@ -441,8 +445,8 @@ trackedFiles:
     pristine_git_object: 4e8bdf1117254720a9e6ce368ec000a45458ce10
   internal/provider/types/automation_oidc_settings.go:
     id: d9cefbf21e15
-    last_write_checksum: sha1:dbcd8db90345a4d3fbaa6de96bb95fed28032767
-    pristine_git_object: 2be2cd925b3fe4c23485fa3e24f3f6d22e460f55
+    last_write_checksum: sha1:9950cddf12533effebbe29f2f6a6e09c0b9f8d40
+    pristine_git_object: aa9d7f2aee64512baab97c45bf590d69ee273952
   internal/provider/types/automation_remember_device_settings.go:
     id: 2428fab40913
     last_write_checksum: sha1:819676ff481ce0e4a34dcf1ea000827aeef5cc6d
@@ -613,8 +617,8 @@ trackedFiles:
     pristine_git_object: f0de73308acad56d3241a6ffcaa904e411b3186c
   internal/sdk/graviteeam.go:
     id: 58538b569570
-    last_write_checksum: sha1:edc1094d55073437cd5ed9fa33ae6d1fc2c58e40
-    pristine_git_object: 9e634a5e975e2effadfe240a04722f1b1ebe195a
+    last_write_checksum: sha1:8de8916791493be199841cbc5632073135dd55df
+    pristine_git_object: 8cf4b2d39225665237212b8ef9e8586d233458b7
   internal/sdk/identityproviders.go:
     id: c0aab467e537
     last_write_checksum: sha1:aa4ef76df1eb6bb7c16d5a7b05cabe079283f32e
@@ -833,12 +837,12 @@ trackedFiles:
     pristine_git_object: 4de81d60e6ffcc02a751c8a4f6e32e6335b45cfc
   internal/sdk/models/shared/automationapplicationoauthsettings.go:
     id: 73257a0a7576
-    last_write_checksum: sha1:4ec63d2fe4885ceb9fe811443f83b82a4bda80a8
-    pristine_git_object: c6c47aed6daabfb134ca4d81b9a58b1180772962
+    last_write_checksum: sha1:e565250e1415a656ddaf72c660161856dffff029
+    pristine_git_object: c960b73a2cee65d0216cce9aed834717e1c11908
   internal/sdk/models/shared/automationapplicationoauthsettingsinput.go:
     id: 9570a3f0a3a2
-    last_write_checksum: sha1:837caa560990f0f7b8cf57ee6473563b49679cb2
-    pristine_git_object: aff5085a4083979f91f06cd392be7022b38c1f89
+    last_write_checksum: sha1:cd6bb78387756b67f6256d8958f1caf40e5853c2
+    pristine_git_object: 09effd761aac801153059e6ab9c8f7db4e4c75e2
   internal/sdk/models/shared/automationapplicationsamlsettings.go:
     id: eb6665d31c62
     last_write_checksum: sha1:6789e156c522d88d83e26c6263f59a4396518a5b
@@ -855,6 +859,10 @@ trackedFiles:
     id: 6ad2dac4f980
     last_write_checksum: sha1:dc22b197b7b0a9ca354a410a3e2e600f95345c43
     pristine_git_object: 8737b7b8ace43468461c0eda796b90ad68eda6d5
+  internal/sdk/models/shared/automationauthorizationdetailtype.go:
+    id: beb18828273a
+    last_write_checksum: sha1:2d303a0100e4e9bbcc3a56e31af6d6f716ad5f39
+    pristine_git_object: 27d87684210d1d8173e5bd112d491e3891e5661e
   internal/sdk/models/shared/automationcertificate.go:
     id: 0d5bf1f72801
     last_write_checksum: sha1:9688789105e24d7ab87719ac59c231e77bf240fc
@@ -877,8 +885,8 @@ trackedFiles:
     pristine_git_object: ea40c98f1c627c66bce7b01abeb37cf1f3de7a9c
   internal/sdk/models/shared/automationclientregistrationsettings.go:
     id: eac811c36090
-    last_write_checksum: sha1:b7d44dda85c68cc72016f27ddb83e3bb1b915ec6
-    pristine_git_object: 6b19254f460026f98084782f1dd86d1343c889eb
+    last_write_checksum: sha1:7c87ac29626bb68df704f37a385d1fb73ae6fb7c
+    pristine_git_object: 69b0567b62fa2b381f791c2d46a67878e4121360
   internal/sdk/models/shared/automationclientsecretinput.go:
     id: 1e3dc3a0ac6c
     last_write_checksum: sha1:56df5281ddff46ed000c37221adf54a7b67018f2
@@ -941,8 +949,8 @@ trackedFiles:
     pristine_git_object: ca4a831dc851ba2b691084f011fd370b44dcf93c
   internal/sdk/models/shared/automationoidcsettings.go:
     id: 5f62505f1197
-    last_write_checksum: sha1:a5e4783884543e9e84a67d0ee1b499b39d89cbed
-    pristine_git_object: bd953db8aa0228a4008940c1256d7a6a57878820
+    last_write_checksum: sha1:8f7a15942d59e5553415765da6c9607065042f41
+    pristine_git_object: 48d46fcce7a801da2161c693296e1fe3cdee4aa8
   internal/sdk/models/shared/automationrememberdevicesettings.go:
     id: 85ff135b9351
     last_write_checksum: sha1:778bb3b3aafea88d71f571cdba4aaa55efd57bf8
@@ -1910,10 +1918,10 @@ examples:
         query:
           dryRun: false
       requestBody:
-        application/json: {"certificate": "signing-cert", "clientId": "mobile-app-client", "description": "Customer mobile application", "enabled": true, "identityProviders": [{"identity": "customer-users", "priority": 0, "selectionRule": "{#request.params['idp'][0] == 'customers'}"}], "key": "mobile-app", "metadata": {"team": "mobile"}, "name": "Mobile app", "settings": {"account": {"accountBlockedDuration": 7200, "defaultIdentityProviderForRegistration": "users-idp", "loginAttemptsResetTime": 600, "maxLoginAttempts": 10, "mfaChallengeAttemptsResetTime": 600, "mfaChallengeMaxAttempts": 3, "redirectUriAfterRegistration": "https://app.example.com/welcome", "redirectUriAfterResetPassword": "https://app.example.com/signin", "rememberMeDuration": 604800, "resetPasswordCustomFormFields": [{"key": "email", "label": "Email", "type": "email"}]}, "mfa": {"challenge": {"challengeRule": "{#context.attributes['geoip']['country_iso_code'] == 'FR'}", "type": "required"}, "enroll": {"enrollmentRule": "{#context.attributes['user'].roles.contains('guest')}", "skipTimeSeconds": 36000, "type": "required"}, "factor": {"applicationFactors": [{"id": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b", "selectionRule": "{#context.attributes['user'].roles.contains('admin')}"}], "defaultFactorId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b"}, "rememberDevice": {"deviceIdentifierId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b", "expirationTimeSeconds": 36000}, "stepUpAuthentication": {"stepUpAuthenticationRule": "{#request.params['scope'][0].contains('write')}"}}, "oauth": {"contacts": ["ops@example.com"], "crossAppAccessSettings": {"resourceServers": [{"clientId": "acme-calendar-client", "resourceServerId": "id:7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d", "trustDomainId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b"}]}, "defaultMaxAge": 3600, "grantTypes": ["authorization_code", "refresh_token"], "initiateLoginUri": "https://app.example.com/login", "jwks": {"keys": [{"e": "AQAB", "kid": "app-key", "kty": "RSA", "n": "0vx7...", "use": "sig"}]}, "jwksUri": "https://app.example.com/.well-known/jwks.json", "postLogoutRedirectUris": ["https://app.example.com/logged-out"], "redirectUris": ["https://app.example.com/callback"], "responseTypes": ["code"], "scopeSettings": [{"defaultScope": false, "requiredScope": false, "scope": "openid", "scopeApproval": 86400}], "subjectType": "public", "tlsClientAuthSubjectDn": "CN=app.example.com", "tokenCustomClaims": [{"claimName": "department", "claimValue": "{#context.attributes['user']['additionalInformation']['department']}", "tokenType": "access_token"}], "tokenEndpointAuthMethod": "client_secret_basic", "tokenEndpointAuthSigningAlg": "RS256", "userinfoCustomClaims": [{"claimName": "department", "claimValue": "{#context.attributes['user']['additionalInformation']['department']}"}]}, "riskAssessment": {"deviceAssessment": {"thresholds": {"HIGH": 1}}, "geoVelocityAssessment": {"thresholds": {"HIGH": 1}}, "ipReputationAssessment": {"thresholds": {"HIGH": 1}}}, "saml": {"assertionAttributes": [{"name": "email", "value": "{#context.attributes['user'].email}"}], "assertionValiditySeconds": 300, "attributeConsumeServiceUrl": "https://app.example.com/saml/acs", "dataEncryptionAlgorithm": "http://www.w3.org/2009/xmlenc11#aes256-gcm", "entityId": "https://app.example.com", "keyTransportEncryptionAlgorithm": "http://www.w3.org/2009/xmlenc11#rsa-oaep", "nameIdMapping": "{#context.attributes['user'].username}", "notBeforeTimeSkewSeconds": 30, "notOnOrAfterTimeSkewSeconds": 30, "singleLogoutServiceUrl": "https://app.example.com/saml/logout"}, "secretExpirationSettings": {"expiryTimeSeconds": 7776000}, "workloadIdentitySettings": {"subject": "spiffe://prod.example.org/ns/payments/sa/api", "trustDomain": "prod.example.org"}}, "template": false, "type": "native"}
+        application/json: {"certificate": "signing-cert", "clientId": "mobile-app-client", "description": "Customer mobile application", "enabled": true, "identityProviders": [{"identity": "customer-users", "priority": 0, "selectionRule": "{#request.params['idp'][0] == 'customers'}"}], "key": "mobile-app", "metadata": {"team": "mobile"}, "name": "Mobile app", "settings": {"account": {"accountBlockedDuration": 7200, "defaultIdentityProviderForRegistration": "users-idp", "loginAttemptsResetTime": 600, "maxLoginAttempts": 10, "mfaChallengeAttemptsResetTime": 600, "mfaChallengeMaxAttempts": 3, "redirectUriAfterRegistration": "https://app.example.com/welcome", "redirectUriAfterResetPassword": "https://app.example.com/signin", "rememberMeDuration": 604800, "resetPasswordCustomFormFields": [{"key": "email", "label": "Email", "type": "email"}]}, "mfa": {"challenge": {"challengeRule": "{#context.attributes['geoip']['country_iso_code'] == 'FR'}", "type": "required"}, "enroll": {"enrollmentRule": "{#context.attributes['user'].roles.contains('guest')}", "skipTimeSeconds": 36000, "type": "required"}, "factor": {"applicationFactors": [{"id": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b", "selectionRule": "{#context.attributes['user'].roles.contains('admin')}"}], "defaultFactorId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b"}, "rememberDevice": {"deviceIdentifierId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b", "expirationTimeSeconds": 36000}, "stepUpAuthentication": {"stepUpAuthenticationRule": "{#request.params['scope'][0].contains('write')}"}}, "oauth": {"authorizationDetailTypes": [{"expiresIn": 86400, "type": "payment_initiation"}], "contacts": ["ops@example.com"], "crossAppAccessSettings": {"resourceServers": [{"clientId": "acme-calendar-client", "resourceServerId": "id:7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d", "trustDomainId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b"}]}, "defaultMaxAge": 3600, "grantTypes": ["authorization_code", "refresh_token"], "initiateLoginUri": "https://app.example.com/login", "jwks": {"keys": [{"e": "AQAB", "kid": "app-key", "kty": "RSA", "n": "0vx7...", "use": "sig"}]}, "jwksUri": "https://app.example.com/.well-known/jwks.json", "postLogoutRedirectUris": ["https://app.example.com/logged-out"], "redirectUris": ["https://app.example.com/callback"], "responseTypes": ["code"], "scopeSettings": [{"defaultScope": false, "requiredScope": false, "scope": "openid", "scopeApproval": 86400}], "subjectType": "public", "tlsClientAuthSubjectDn": "CN=app.example.com", "tokenCustomClaims": [{"claimName": "department", "claimValue": "{#context.attributes['user']['additionalInformation']['department']}", "tokenType": "access_token"}], "tokenEndpointAuthMethod": "client_secret_basic", "tokenEndpointAuthSigningAlg": "RS256", "userinfoCustomClaims": [{"claimName": "department", "claimValue": "{#context.attributes['user']['additionalInformation']['department']}"}]}, "riskAssessment": {"deviceAssessment": {"thresholds": {"HIGH": 1}}, "geoVelocityAssessment": {"thresholds": {"HIGH": 1}}, "ipReputationAssessment": {"thresholds": {"HIGH": 1}}}, "saml": {"assertionAttributes": [{"name": "email", "value": "{#context.attributes['user'].email}"}], "assertionValiditySeconds": 300, "attributeConsumeServiceUrl": "https://app.example.com/saml/acs", "dataEncryptionAlgorithm": "http://www.w3.org/2009/xmlenc11#aes256-gcm", "entityId": "https://app.example.com", "keyTransportEncryptionAlgorithm": "http://www.w3.org/2009/xmlenc11#rsa-oaep", "nameIdMapping": "{#context.attributes['user'].username}", "notBeforeTimeSkewSeconds": 30, "notOnOrAfterTimeSkewSeconds": 30, "singleLogoutServiceUrl": "https://app.example.com/saml/logout"}, "secretExpirationSettings": {"expiryTimeSeconds": 7776000}, "workloadIdentitySettings": {"subject": "spiffe://prod.example.org/ns/payments/sa/api", "trustDomain": "prod.example.org"}}, "template": false, "type": "native"}
       responses:
         "200":
-          application/json: {"certificate": "signing-cert", "clientId": "mobile-app-client", "description": "Customer mobile application", "enabled": true, "identityProviders": [{"identity": "customer-users", "priority": 0, "selectionRule": "{#request.params['idp'][0] == 'customers'}"}], "key": "mobile-app", "metadata": {"team": "mobile"}, "name": "Mobile app", "settings": {"account": {"accountBlockedDuration": 7200, "defaultIdentityProviderForRegistration": "users-idp", "loginAttemptsResetTime": 600, "maxLoginAttempts": 10, "mfaChallengeAttemptsResetTime": 600, "mfaChallengeMaxAttempts": 3, "redirectUriAfterRegistration": "https://app.example.com/welcome", "redirectUriAfterResetPassword": "https://app.example.com/signin", "rememberMeDuration": 604800, "resetPasswordCustomFormFields": [{"key": "email", "label": "Email", "type": "email"}]}, "mfa": {"challenge": {"challengeRule": "{#context.attributes['geoip']['country_iso_code'] == 'FR'}", "type": "required"}, "enroll": {"enrollmentRule": "{#context.attributes['user'].roles.contains('guest')}", "skipTimeSeconds": 36000, "type": "required"}, "factor": {"applicationFactors": [{"id": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b", "selectionRule": "{#context.attributes['user'].roles.contains('admin')}"}], "defaultFactorId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b"}, "rememberDevice": {"deviceIdentifierId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b", "expirationTimeSeconds": 36000}, "stepUpAuthentication": {"stepUpAuthenticationRule": "{#request.params['scope'][0].contains('write')}"}}, "oauth": {"contacts": ["ops@example.com"], "crossAppAccessSettings": {"resourceServers": [{"clientId": "acme-calendar-client", "resourceServerId": "id:7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d", "trustDomainId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b"}]}, "defaultMaxAge": 3600, "grantTypes": ["authorization_code", "refresh_token"], "initiateLoginUri": "https://app.example.com/login", "jwks": {"keys": [{"e": "AQAB", "kid": "app-key", "kty": "RSA", "n": "0vx7...", "use": "sig"}]}, "jwksUri": "https://app.example.com/.well-known/jwks.json", "postLogoutRedirectUris": ["https://app.example.com/logged-out"], "redirectUris": ["https://app.example.com/callback"], "responseTypes": ["code"], "scopeSettings": [{"defaultScope": false, "requiredScope": false, "scope": "openid", "scopeApproval": 86400}], "subjectType": "public", "tlsClientAuthSubjectDn": "CN=app.example.com", "tokenCustomClaims": [{"claimName": "department", "claimValue": "{#context.attributes['user']['additionalInformation']['department']}", "tokenType": "access_token"}], "tokenEndpointAuthMethod": "client_secret_basic", "tokenEndpointAuthSigningAlg": "RS256", "userinfoCustomClaims": [{"claimName": "department", "claimValue": "{#context.attributes['user']['additionalInformation']['department']}"}]}, "riskAssessment": {"deviceAssessment": {"thresholds": {"HIGH": 1}}, "geoVelocityAssessment": {"thresholds": {"HIGH": 1}}, "ipReputationAssessment": {"thresholds": {"HIGH": 1}}}, "saml": {"assertionAttributes": [{"name": "email", "value": "{#context.attributes['user'].email}"}], "assertionValiditySeconds": 300, "attributeConsumeServiceUrl": "https://app.example.com/saml/acs", "dataEncryptionAlgorithm": "http://www.w3.org/2009/xmlenc11#aes256-gcm", "entityId": "https://app.example.com", "keyTransportEncryptionAlgorithm": "http://www.w3.org/2009/xmlenc11#rsa-oaep", "nameIdMapping": "{#context.attributes['user'].username}", "notBeforeTimeSkewSeconds": 30, "notOnOrAfterTimeSkewSeconds": 30, "singleLogoutServiceUrl": "https://app.example.com/saml/logout"}, "secretExpirationSettings": {"expiryTimeSeconds": 7776000}, "workloadIdentitySettings": {"subject": "spiffe://prod.example.org/ns/payments/sa/api", "trustDomain": "prod.example.org"}}, "template": false, "type": "native"}
+          application/json: {"certificate": "signing-cert", "clientId": "mobile-app-client", "description": "Customer mobile application", "enabled": true, "identityProviders": [{"identity": "customer-users", "priority": 0, "selectionRule": "{#request.params['idp'][0] == 'customers'}"}], "key": "mobile-app", "metadata": {"team": "mobile"}, "name": "Mobile app", "settings": {"account": {"accountBlockedDuration": 7200, "defaultIdentityProviderForRegistration": "users-idp", "loginAttemptsResetTime": 600, "maxLoginAttempts": 10, "mfaChallengeAttemptsResetTime": 600, "mfaChallengeMaxAttempts": 3, "redirectUriAfterRegistration": "https://app.example.com/welcome", "redirectUriAfterResetPassword": "https://app.example.com/signin", "rememberMeDuration": 604800, "resetPasswordCustomFormFields": [{"key": "email", "label": "Email", "type": "email"}]}, "mfa": {"challenge": {"challengeRule": "{#context.attributes['geoip']['country_iso_code'] == 'FR'}", "type": "required"}, "enroll": {"enrollmentRule": "{#context.attributes['user'].roles.contains('guest')}", "skipTimeSeconds": 36000, "type": "required"}, "factor": {"applicationFactors": [{"id": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b", "selectionRule": "{#context.attributes['user'].roles.contains('admin')}"}], "defaultFactorId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b"}, "rememberDevice": {"deviceIdentifierId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b", "expirationTimeSeconds": 36000}, "stepUpAuthentication": {"stepUpAuthenticationRule": "{#request.params['scope'][0].contains('write')}"}}, "oauth": {"authorizationDetailTypes": [{"expiresIn": 86400, "type": "payment_initiation"}], "contacts": ["ops@example.com"], "crossAppAccessSettings": {"resourceServers": [{"clientId": "acme-calendar-client", "resourceServerId": "id:7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d", "trustDomainId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b"}]}, "defaultMaxAge": 3600, "grantTypes": ["authorization_code", "refresh_token"], "initiateLoginUri": "https://app.example.com/login", "jwks": {"keys": [{"e": "AQAB", "kid": "app-key", "kty": "RSA", "n": "0vx7...", "use": "sig"}]}, "jwksUri": "https://app.example.com/.well-known/jwks.json", "postLogoutRedirectUris": ["https://app.example.com/logged-out"], "redirectUris": ["https://app.example.com/callback"], "responseTypes": ["code"], "scopeSettings": [{"defaultScope": false, "requiredScope": false, "scope": "openid", "scopeApproval": 86400}], "subjectType": "public", "tlsClientAuthSubjectDn": "CN=app.example.com", "tokenCustomClaims": [{"claimName": "department", "claimValue": "{#context.attributes['user']['additionalInformation']['department']}", "tokenType": "access_token"}], "tokenEndpointAuthMethod": "client_secret_basic", "tokenEndpointAuthSigningAlg": "RS256", "userinfoCustomClaims": [{"claimName": "department", "claimValue": "{#context.attributes['user']['additionalInformation']['department']}"}]}, "riskAssessment": {"deviceAssessment": {"thresholds": {"HIGH": 1}}, "geoVelocityAssessment": {"thresholds": {"HIGH": 1}}, "ipReputationAssessment": {"thresholds": {"HIGH": 1}}}, "saml": {"assertionAttributes": [{"name": "email", "value": "{#context.attributes['user'].email}"}], "assertionValiditySeconds": 300, "attributeConsumeServiceUrl": "https://app.example.com/saml/acs", "dataEncryptionAlgorithm": "http://www.w3.org/2009/xmlenc11#aes256-gcm", "entityId": "https://app.example.com", "keyTransportEncryptionAlgorithm": "http://www.w3.org/2009/xmlenc11#rsa-oaep", "nameIdMapping": "{#context.attributes['user'].username}", "notBeforeTimeSkewSeconds": 30, "notOnOrAfterTimeSkewSeconds": 30, "singleLogoutServiceUrl": "https://app.example.com/saml/logout"}, "secretExpirationSettings": {"expiryTimeSeconds": 7776000}, "workloadIdentitySettings": {"subject": "spiffe://prod.example.org/ns/payments/sa/api", "trustDomain": "prod.example.org"}}, "template": false, "type": "native"}
         "400":
           application/json: {"http_status": 400}
     error:
@@ -1925,7 +1933,7 @@ examples:
         query:
           dryRun: false
       requestBody:
-        application/json: {"certificate": "signing-cert", "clientId": "mobile-app-client", "description": "Customer mobile application", "enabled": true, "identityProviders": [{"identity": "customer-users", "priority": 0, "selectionRule": "{#request.params['idp'][0] == 'customers'}"}], "key": "mobile-app", "metadata": {"team": "mobile"}, "name": "Mobile app", "settings": {"account": {"accountBlockedDuration": 7200, "defaultIdentityProviderForRegistration": "users-idp", "loginAttemptsResetTime": 600, "maxLoginAttempts": 10, "mfaChallengeAttemptsResetTime": 600, "mfaChallengeMaxAttempts": 3, "redirectUriAfterRegistration": "https://app.example.com/welcome", "redirectUriAfterResetPassword": "https://app.example.com/signin", "rememberMeDuration": 604800, "resetPasswordCustomFormFields": [{"key": "email", "label": "Email", "type": "email"}]}, "mfa": {"challenge": {"challengeRule": "{#context.attributes['geoip']['country_iso_code'] == 'FR'}", "type": "required"}, "enroll": {"enrollmentRule": "{#context.attributes['user'].roles.contains('guest')}", "skipTimeSeconds": 36000, "type": "required"}, "factor": {"applicationFactors": [{"id": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b", "selectionRule": "{#context.attributes['user'].roles.contains('admin')}"}], "defaultFactorId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b"}, "rememberDevice": {"deviceIdentifierId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b", "expirationTimeSeconds": 36000}, "stepUpAuthentication": {"stepUpAuthenticationRule": "{#request.params['scope'][0].contains('write')}"}}, "oauth": {"contacts": ["ops@example.com"], "crossAppAccessSettings": {"resourceServers": [{"clientId": "acme-calendar-client", "resourceServerId": "id:7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d", "trustDomainId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b"}]}, "defaultMaxAge": 3600, "grantTypes": ["authorization_code", "refresh_token"], "initiateLoginUri": "https://app.example.com/login", "jwks": {"keys": [{"e": "AQAB", "kid": "app-key", "kty": "RSA", "n": "0vx7...", "use": "sig"}]}, "jwksUri": "https://app.example.com/.well-known/jwks.json", "postLogoutRedirectUris": ["https://app.example.com/logged-out"], "redirectUris": ["https://app.example.com/callback"], "responseTypes": ["code"], "scopeSettings": [{"defaultScope": false, "requiredScope": false, "scope": "openid", "scopeApproval": 86400}], "subjectType": "public", "tlsClientAuthSubjectDn": "CN=app.example.com", "tokenCustomClaims": [{"claimName": "department", "claimValue": "{#context.attributes['user']['additionalInformation']['department']}", "tokenType": "access_token"}], "tokenEndpointAuthMethod": "client_secret_basic", "tokenEndpointAuthSigningAlg": "RS256", "userinfoCustomClaims": [{"claimName": "department", "claimValue": "{#context.attributes['user']['additionalInformation']['department']}"}]}, "riskAssessment": {"deviceAssessment": {"thresholds": {"HIGH": 1}}, "geoVelocityAssessment": {"thresholds": {"HIGH": 1}}, "ipReputationAssessment": {"thresholds": {"HIGH": 1}}}, "saml": {"assertionAttributes": [{"name": "email", "value": "{#context.attributes['user'].email}"}], "assertionValiditySeconds": 300, "attributeConsumeServiceUrl": "https://app.example.com/saml/acs", "dataEncryptionAlgorithm": "http://www.w3.org/2009/xmlenc11#aes256-gcm", "entityId": "https://app.example.com", "keyTransportEncryptionAlgorithm": "http://www.w3.org/2009/xmlenc11#rsa-oaep", "nameIdMapping": "{#context.attributes['user'].username}", "notBeforeTimeSkewSeconds": 30, "notOnOrAfterTimeSkewSeconds": 30, "singleLogoutServiceUrl": "https://app.example.com/saml/logout"}, "secretExpirationSettings": {"expiryTimeSeconds": 7776000}, "workloadIdentitySettings": {"subject": "spiffe://prod.example.org/ns/payments/sa/api", "trustDomain": "prod.example.org"}}, "template": false, "type": "native"}
+        application/json: {"certificate": "signing-cert", "clientId": "mobile-app-client", "description": "Customer mobile application", "enabled": true, "identityProviders": [{"identity": "customer-users", "priority": 0, "selectionRule": "{#request.params['idp'][0] == 'customers'}"}], "key": "mobile-app", "metadata": {"team": "mobile"}, "name": "Mobile app", "settings": {"account": {"accountBlockedDuration": 7200, "defaultIdentityProviderForRegistration": "users-idp", "loginAttemptsResetTime": 600, "maxLoginAttempts": 10, "mfaChallengeAttemptsResetTime": 600, "mfaChallengeMaxAttempts": 3, "redirectUriAfterRegistration": "https://app.example.com/welcome", "redirectUriAfterResetPassword": "https://app.example.com/signin", "rememberMeDuration": 604800, "resetPasswordCustomFormFields": [{"key": "email", "label": "Email", "type": "email"}]}, "mfa": {"challenge": {"challengeRule": "{#context.attributes['geoip']['country_iso_code'] == 'FR'}", "type": "required"}, "enroll": {"enrollmentRule": "{#context.attributes['user'].roles.contains('guest')}", "skipTimeSeconds": 36000, "type": "required"}, "factor": {"applicationFactors": [{"id": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b", "selectionRule": "{#context.attributes['user'].roles.contains('admin')}"}], "defaultFactorId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b"}, "rememberDevice": {"deviceIdentifierId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b", "expirationTimeSeconds": 36000}, "stepUpAuthentication": {"stepUpAuthenticationRule": "{#request.params['scope'][0].contains('write')}"}}, "oauth": {"authorizationDetailTypes": [{"expiresIn": 86400, "type": "payment_initiation"}], "contacts": ["ops@example.com"], "crossAppAccessSettings": {"resourceServers": [{"clientId": "acme-calendar-client", "resourceServerId": "id:7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d", "trustDomainId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b"}]}, "defaultMaxAge": 3600, "grantTypes": ["authorization_code", "refresh_token"], "initiateLoginUri": "https://app.example.com/login", "jwks": {"keys": [{"e": "AQAB", "kid": "app-key", "kty": "RSA", "n": "0vx7...", "use": "sig"}]}, "jwksUri": "https://app.example.com/.well-known/jwks.json", "postLogoutRedirectUris": ["https://app.example.com/logged-out"], "redirectUris": ["https://app.example.com/callback"], "responseTypes": ["code"], "scopeSettings": [{"defaultScope": false, "requiredScope": false, "scope": "openid", "scopeApproval": 86400}], "subjectType": "public", "tlsClientAuthSubjectDn": "CN=app.example.com", "tokenCustomClaims": [{"claimName": "department", "claimValue": "{#context.attributes['user']['additionalInformation']['department']}", "tokenType": "access_token"}], "tokenEndpointAuthMethod": "client_secret_basic", "tokenEndpointAuthSigningAlg": "RS256", "userinfoCustomClaims": [{"claimName": "department", "claimValue": "{#context.attributes['user']['additionalInformation']['department']}"}]}, "riskAssessment": {"deviceAssessment": {"thresholds": {"HIGH": 1}}, "geoVelocityAssessment": {"thresholds": {"HIGH": 1}}, "ipReputationAssessment": {"thresholds": {"HIGH": 1}}}, "saml": {"assertionAttributes": [{"name": "email", "value": "{#context.attributes['user'].email}"}], "assertionValiditySeconds": 300, "attributeConsumeServiceUrl": "https://app.example.com/saml/acs", "dataEncryptionAlgorithm": "http://www.w3.org/2009/xmlenc11#aes256-gcm", "entityId": "https://app.example.com", "keyTransportEncryptionAlgorithm": "http://www.w3.org/2009/xmlenc11#rsa-oaep", "nameIdMapping": "{#context.attributes['user'].username}", "notBeforeTimeSkewSeconds": 30, "notOnOrAfterTimeSkewSeconds": 30, "singleLogoutServiceUrl": "https://app.example.com/saml/logout"}, "secretExpirationSettings": {"expiryTimeSeconds": 7776000}, "workloadIdentitySettings": {"subject": "spiffe://prod.example.org/ns/payments/sa/api", "trustDomain": "prod.example.org"}}, "template": false, "type": "native"}
       responses:
         "400":
           application/json: {"http_status": 400, "message": "A human-readable description of the error"}
@@ -1964,7 +1972,7 @@ examples:
           applicationKey: "mobile-app"
       responses:
         "200":
-          application/json: {"certificate": "signing-cert", "clientId": "mobile-app-client", "description": "Customer mobile application", "enabled": true, "identityProviders": [{"identity": "customer-users", "priority": 0, "selectionRule": "{#request.params['idp'][0] == 'customers'}"}], "key": "mobile-app", "metadata": {"team": "mobile"}, "name": "Mobile app", "settings": {"account": {"accountBlockedDuration": 7200, "defaultIdentityProviderForRegistration": "users-idp", "loginAttemptsResetTime": 600, "maxLoginAttempts": 10, "mfaChallengeAttemptsResetTime": 600, "mfaChallengeMaxAttempts": 3, "redirectUriAfterRegistration": "https://app.example.com/welcome", "redirectUriAfterResetPassword": "https://app.example.com/signin", "rememberMeDuration": 604800, "resetPasswordCustomFormFields": [{"key": "email", "label": "Email", "type": "email"}]}, "mfa": {"challenge": {"challengeRule": "{#context.attributes['geoip']['country_iso_code'] == 'FR'}", "type": "required"}, "enroll": {"enrollmentRule": "{#context.attributes['user'].roles.contains('guest')}", "skipTimeSeconds": 36000, "type": "required"}, "factor": {"applicationFactors": [{"id": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b", "selectionRule": "{#context.attributes['user'].roles.contains('admin')}"}], "defaultFactorId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b"}, "rememberDevice": {"deviceIdentifierId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b", "expirationTimeSeconds": 36000}, "stepUpAuthentication": {"stepUpAuthenticationRule": "{#request.params['scope'][0].contains('write')}"}}, "oauth": {"contacts": ["ops@example.com"], "crossAppAccessSettings": {"resourceServers": [{"clientId": "acme-calendar-client", "resourceServerId": "id:7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d", "trustDomainId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b"}]}, "defaultMaxAge": 3600, "grantTypes": ["authorization_code", "refresh_token"], "initiateLoginUri": "https://app.example.com/login", "jwks": {"keys": [{"e": "AQAB", "kid": "app-key", "kty": "RSA", "n": "0vx7...", "use": "sig"}]}, "jwksUri": "https://app.example.com/.well-known/jwks.json", "postLogoutRedirectUris": ["https://app.example.com/logged-out"], "redirectUris": ["https://app.example.com/callback"], "responseTypes": ["code"], "scopeSettings": [{"defaultScope": false, "requiredScope": false, "scope": "openid", "scopeApproval": 86400}], "subjectType": "public", "tlsClientAuthSubjectDn": "CN=app.example.com", "tokenCustomClaims": [{"claimName": "department", "claimValue": "{#context.attributes['user']['additionalInformation']['department']}", "tokenType": "access_token"}], "tokenEndpointAuthMethod": "client_secret_basic", "tokenEndpointAuthSigningAlg": "RS256", "userinfoCustomClaims": [{"claimName": "department", "claimValue": "{#context.attributes['user']['additionalInformation']['department']}"}]}, "riskAssessment": {"deviceAssessment": {"thresholds": {"HIGH": 1}}, "geoVelocityAssessment": {"thresholds": {"HIGH": 1}}, "ipReputationAssessment": {"thresholds": {"HIGH": 1}}}, "saml": {"assertionAttributes": [{"name": "email", "value": "{#context.attributes['user'].email}"}], "assertionValiditySeconds": 300, "attributeConsumeServiceUrl": "https://app.example.com/saml/acs", "dataEncryptionAlgorithm": "http://www.w3.org/2009/xmlenc11#aes256-gcm", "entityId": "https://app.example.com", "keyTransportEncryptionAlgorithm": "http://www.w3.org/2009/xmlenc11#rsa-oaep", "nameIdMapping": "{#context.attributes['user'].username}", "notBeforeTimeSkewSeconds": 30, "notOnOrAfterTimeSkewSeconds": 30, "singleLogoutServiceUrl": "https://app.example.com/saml/logout"}, "secretExpirationSettings": {"expiryTimeSeconds": 7776000}, "workloadIdentitySettings": {"subject": "spiffe://prod.example.org/ns/payments/sa/api", "trustDomain": "prod.example.org"}}, "template": false, "type": "native"}
+          application/json: {"certificate": "signing-cert", "clientId": "mobile-app-client", "description": "Customer mobile application", "enabled": true, "identityProviders": [{"identity": "customer-users", "priority": 0, "selectionRule": "{#request.params['idp'][0] == 'customers'}"}], "key": "mobile-app", "metadata": {"team": "mobile"}, "name": "Mobile app", "settings": {"account": {"accountBlockedDuration": 7200, "defaultIdentityProviderForRegistration": "users-idp", "loginAttemptsResetTime": 600, "maxLoginAttempts": 10, "mfaChallengeAttemptsResetTime": 600, "mfaChallengeMaxAttempts": 3, "redirectUriAfterRegistration": "https://app.example.com/welcome", "redirectUriAfterResetPassword": "https://app.example.com/signin", "rememberMeDuration": 604800, "resetPasswordCustomFormFields": [{"key": "email", "label": "Email", "type": "email"}]}, "mfa": {"challenge": {"challengeRule": "{#context.attributes['geoip']['country_iso_code'] == 'FR'}", "type": "required"}, "enroll": {"enrollmentRule": "{#context.attributes['user'].roles.contains('guest')}", "skipTimeSeconds": 36000, "type": "required"}, "factor": {"applicationFactors": [{"id": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b", "selectionRule": "{#context.attributes['user'].roles.contains('admin')}"}], "defaultFactorId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b"}, "rememberDevice": {"deviceIdentifierId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b", "expirationTimeSeconds": 36000}, "stepUpAuthentication": {"stepUpAuthenticationRule": "{#request.params['scope'][0].contains('write')}"}}, "oauth": {"authorizationDetailTypes": [{"expiresIn": 86400, "type": "payment_initiation"}], "contacts": ["ops@example.com"], "crossAppAccessSettings": {"resourceServers": [{"clientId": "acme-calendar-client", "resourceServerId": "id:7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d", "trustDomainId": "id:5e8f1c0a-2b3d-4f5e-8a9b-0c1d2e3f4a5b"}]}, "defaultMaxAge": 3600, "grantTypes": ["authorization_code", "refresh_token"], "initiateLoginUri": "https://app.example.com/login", "jwks": {"keys": [{"e": "AQAB", "kid": "app-key", "kty": "RSA", "n": "0vx7...", "use": "sig"}]}, "jwksUri": "https://app.example.com/.well-known/jwks.json", "postLogoutRedirectUris": ["https://app.example.com/logged-out"], "redirectUris": ["https://app.example.com/callback"], "responseTypes": ["code"], "scopeSettings": [{"defaultScope": false, "requiredScope": false, "scope": "openid", "scopeApproval": 86400}], "subjectType": "public", "tlsClientAuthSubjectDn": "CN=app.example.com", "tokenCustomClaims": [{"claimName": "department", "claimValue": "{#context.attributes['user']['additionalInformation']['department']}", "tokenType": "access_token"}], "tokenEndpointAuthMethod": "client_secret_basic", "tokenEndpointAuthSigningAlg": "RS256", "userinfoCustomClaims": [{"claimName": "department", "claimValue": "{#context.attributes['user']['additionalInformation']['department']}"}]}, "riskAssessment": {"deviceAssessment": {"thresholds": {"HIGH": 1}}, "geoVelocityAssessment": {"thresholds": {"HIGH": 1}}, "ipReputationAssessment": {"thresholds": {"HIGH": 1}}}, "saml": {"assertionAttributes": [{"name": "email", "value": "{#context.attributes['user'].email}"}], "assertionValiditySeconds": 300, "attributeConsumeServiceUrl": "https://app.example.com/saml/acs", "dataEncryptionAlgorithm": "http://www.w3.org/2009/xmlenc11#aes256-gcm", "entityId": "https://app.example.com", "keyTransportEncryptionAlgorithm": "http://www.w3.org/2009/xmlenc11#rsa-oaep", "nameIdMapping": "{#context.attributes['user'].username}", "notBeforeTimeSkewSeconds": 30, "notOnOrAfterTimeSkewSeconds": 30, "singleLogoutServiceUrl": "https://app.example.com/saml/logout"}, "secretExpirationSettings": {"expiryTimeSeconds": 7776000}, "workloadIdentitySettings": {"subject": "spiffe://prod.example.org/ns/payments/sa/api", "trustDomain": "prod.example.org"}}, "template": false, "type": "native"}
         "403":
           application/json: {"http_status": 400}
     Mobile application:

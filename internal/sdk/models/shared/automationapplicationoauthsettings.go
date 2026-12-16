@@ -9,6 +9,8 @@ type AutomationApplicationOAuthSettings struct {
 	AccessTokenValiditySeconds *int `json:"accessTokenValiditySeconds,omitempty"`
 	// OIDC application type, computed from the application type: native for native applications, web for web, browser and service applications. Read-only.
 	ApplicationType *string `json:"applicationType,omitempty"`
+	// Authorization detail types the application can request. Each type must exist in the domain and appear once, otherwise the request is rejected with 400.
+	AuthorizationDetailTypes []AutomationAuthorizationDetailType `json:"authorizationDetailTypes,omitempty"`
 	// JWE alg algorithm encrypting the authorization responses (JARM).
 	AuthorizationEncryptedResponseAlg *string `json:"authorizationEncryptedResponseAlg,omitempty"`
 	// JWE enc algorithm encrypting the authorization responses (JARM).
@@ -137,6 +139,13 @@ func (a *AutomationApplicationOAuthSettings) GetApplicationType() *string {
 		return nil
 	}
 	return a.ApplicationType
+}
+
+func (a *AutomationApplicationOAuthSettings) GetAuthorizationDetailTypes() []AutomationAuthorizationDetailType {
+	if a == nil {
+		return nil
+	}
+	return a.AuthorizationDetailTypes
 }
 
 func (a *AutomationApplicationOAuthSettings) GetAuthorizationEncryptedResponseAlg() *string {

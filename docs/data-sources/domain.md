@@ -166,6 +166,7 @@ Read-Only:
 
 Read-Only:
 
+- `allow_all_tool_scopes` (Boolean) When true, the gateway grants the MCP tool scopes and the authorization detail types listed on the tools of a protected resource named in the request without checking the application settings. Recommended value is false.
 - `ciba_settings` (Attributes) Client-Initiated Backchannel Authentication (CIBA) settings for the domain. CIBA lets a relying party initiate end-user authentication from a separate consumption device, without redirecting the user through the browser. Authentication device notifiers are not managed by the Automation API and are not exposed here. (see [below for nested schema](#nestedatt--oidc--ciba_settings))
 - `client_registration_settings` (Attributes) OpenID Connect Dynamic Client Registration configuration for the domain. (see [below for nested schema](#nestedatt--oidc--client_registration_settings))
 - `post_logout_redirect_uris` (List of String) URLs the user may be redirected to after sign-out (post_logout_redirect_uri).
@@ -200,6 +201,7 @@ Read-Only:
 - `default_scopes` (List of String) Default scopes added to every client registration request.
 - `dynamic_client_registration_enabled` (Boolean) Whether Dynamic Client Registration is enabled for the domain.
 - `open_dynamic_client_registration_enabled` (Boolean) Whether open (unauthenticated) Dynamic Client Registration is enabled for the domain.
+- `restrict_ephemeral_ports_to_ip_literals` (Boolean) Whether a loopback redirect URI accepts any port only for loopback IP literals (127.0.0.1, [::1]); localhost then requires the registered port.
 
 
 <a id="nestedatt--oidc--security_profile_settings"></a>

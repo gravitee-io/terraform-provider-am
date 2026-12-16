@@ -25,6 +25,8 @@ type AutomationClientRegistrationSettings struct {
 	DynamicClientRegistrationEnabled *bool `json:"dynamicClientRegistrationEnabled,omitempty"`
 	// Whether open (unauthenticated) Dynamic Client Registration is enabled for the domain.
 	OpenDynamicClientRegistrationEnabled *bool `json:"openDynamicClientRegistrationEnabled,omitempty"`
+	// Whether a loopback redirect URI accepts any port only for loopback IP literals (127.0.0.1, [::1]); localhost then requires the registered port.
+	RestrictEphemeralPortsToIPLiterals *bool `json:"restrictEphemeralPortsToIpLiterals,omitempty"`
 }
 
 func (a *AutomationClientRegistrationSettings) GetAllowHTTPSchemeRedirectURI() *bool {
@@ -95,4 +97,11 @@ func (a *AutomationClientRegistrationSettings) GetOpenDynamicClientRegistrationE
 		return nil
 	}
 	return a.OpenDynamicClientRegistrationEnabled
+}
+
+func (a *AutomationClientRegistrationSettings) GetRestrictEphemeralPortsToIPLiterals() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.RestrictEphemeralPortsToIPLiterals
 }

@@ -528,6 +528,22 @@ func (r *ApplicationDataSource) Schema(ctx context.Context, req datasource.Schem
 								Computed:    true,
 								Description: `OIDC application type, computed from the application type: native for native applications, web for web, browser and service applications. Read-only.`,
 							},
+							"authorization_detail_types": schema.ListNestedAttribute{
+								Computed: true,
+								NestedObject: schema.NestedAttributeObject{
+									Attributes: map[string]schema.Attribute{
+										"expires_in": schema.Int32Attribute{
+											Computed:    true,
+											Description: `Duration, in seconds, of the user consent to this type. When absent, the type's own expiresIn applies, then the gateway default.`,
+										},
+										"type": schema.StringAttribute{
+											Computed:    true,
+											Description: `Type of an authorization detail type of the domain, matched exactly, case included. The type must exist, otherwise the request is rejected with 400.`,
+										},
+									},
+								},
+								Description: `Authorization detail types the application can request. Each type must exist in the domain and appear once, otherwise the request is rejected with 400.`,
+							},
 							"authorization_encrypted_response_alg": schema.StringAttribute{
 								Computed:    true,
 								Description: `JWE alg algorithm encrypting the authorization responses (JARM).`,

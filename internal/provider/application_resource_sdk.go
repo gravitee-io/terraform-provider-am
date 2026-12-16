@@ -213,6 +213,16 @@ func (r *ApplicationResourceModel) RefreshFromSharedAutomationApplication(ctx co
 				r.Settings.Oauth = &tfTypes.AutomationApplicationOAuthSettings{}
 				r.Settings.Oauth.AccessTokenValiditySeconds = types.Int32PointerValue(typeconvert.IntPointerToInt32Pointer(resp.Settings.Oauth.AccessTokenValiditySeconds))
 				r.Settings.Oauth.ApplicationType = types.StringPointerValue(resp.Settings.Oauth.ApplicationType)
+				r.Settings.Oauth.AuthorizationDetailTypes = []tfTypes.AutomationAuthorizationDetailType{}
+
+				for _, authorizationDetailTypesItem := range resp.Settings.Oauth.AuthorizationDetailTypes {
+					var authorizationDetailTypes tfTypes.AutomationAuthorizationDetailType
+
+					authorizationDetailTypes.ExpiresIn = types.Int32PointerValue(typeconvert.IntPointerToInt32Pointer(authorizationDetailTypesItem.ExpiresIn))
+					authorizationDetailTypes.Type = types.StringValue(authorizationDetailTypesItem.Type)
+
+					r.Settings.Oauth.AuthorizationDetailTypes = append(r.Settings.Oauth.AuthorizationDetailTypes, authorizationDetailTypes)
+				}
 				r.Settings.Oauth.AuthorizationEncryptedResponseAlg = types.StringPointerValue(resp.Settings.Oauth.AuthorizationEncryptedResponseAlg)
 				r.Settings.Oauth.AuthorizationEncryptedResponseEnc = types.StringPointerValue(resp.Settings.Oauth.AuthorizationEncryptedResponseEnc)
 				r.Settings.Oauth.AuthorizationSignedResponseAlg = types.StringPointerValue(resp.Settings.Oauth.AuthorizationSignedResponseAlg)
@@ -1209,6 +1219,22 @@ func (r *ApplicationResourceModel) ToSharedAutomationApplicationInput(ctx contex
 			} else {
 				accessTokenValiditySeconds = nil
 			}
+			authorizationDetailTypes := make([]shared.AutomationAuthorizationDetailType, 0, len(r.Settings.Oauth.AuthorizationDetailTypes))
+			for authorizationDetailTypesIndex := range r.Settings.Oauth.AuthorizationDetailTypes {
+				expiresIn := new(int)
+				if !r.Settings.Oauth.AuthorizationDetailTypes[authorizationDetailTypesIndex].ExpiresIn.IsUnknown() && !r.Settings.Oauth.AuthorizationDetailTypes[authorizationDetailTypesIndex].ExpiresIn.IsNull() {
+					*expiresIn = int(r.Settings.Oauth.AuthorizationDetailTypes[authorizationDetailTypesIndex].ExpiresIn.ValueInt32())
+				} else {
+					expiresIn = nil
+				}
+				var type1 string
+				type1 = r.Settings.Oauth.AuthorizationDetailTypes[authorizationDetailTypesIndex].Type.ValueString()
+
+				authorizationDetailTypes = append(authorizationDetailTypes, shared.AutomationAuthorizationDetailType{
+					ExpiresIn: expiresIn,
+					Type:      type1,
+				})
+			}
 			authorizationEncryptedResponseAlg := new(string)
 			if !r.Settings.Oauth.AuthorizationEncryptedResponseAlg.IsUnknown() && !r.Settings.Oauth.AuthorizationEncryptedResponseAlg.IsNull() {
 				*authorizationEncryptedResponseAlg = r.Settings.Oauth.AuthorizationEncryptedResponseAlg.ValueString()
@@ -1629,6 +1655,7 @@ func (r *ApplicationResourceModel) ToSharedAutomationApplicationInput(ctx contex
 			}
 			oauth = &shared.AutomationApplicationOAuthSettingsInput{
 				AccessTokenValiditySeconds:            accessTokenValiditySeconds,
+				AuthorizationDetailTypes:              authorizationDetailTypes,
 				AuthorizationEncryptedResponseAlg:     authorizationEncryptedResponseAlg,
 				AuthorizationEncryptedResponseEnc:     authorizationEncryptedResponseEnc,
 				AuthorizationSignedResponseAlg:        authorizationSignedResponseAlg,
